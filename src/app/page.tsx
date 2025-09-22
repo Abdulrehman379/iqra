@@ -1,103 +1,65 @@
-import Image from "next/image";
+"use client"
+import React, { useState } from "react"
 
-export default function Home() {
+const Page: React.FC = () => {
+  const [activePage, setActivePage] = useState<"home"|"about"|"services"|"contact">("home")
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white font-sans flex flex-col">
+      {/* Navbar */}
+      <header className="bg-purple-600/80 shadow-md fixed top-0 w-full z-10 backdrop-blur">
+        <nav className="flex justify-center gap-8 p-4 font-semibold text-lg">
+          {["home","about","services","contact"].map((p)=>(
+            <button key={p} onClick={()=>setActivePage(p as any)}
+              className={`${activePage===p?"text-yellow-300 border-b-2 border-yellow-300":"text-gray-200"} hover:text-yellow-300`}>
+              {p.charAt(0).toUpperCase()+p.slice(1)}
+            </button>
+          ))}
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+      {/* Pages */}
+      <main className="flex-1 pt-28 px-6">
+        {activePage==="home" && (
+          <section className="text-center max-w-5xl mx-auto space-y-6">
+            <h1 className="text-5xl font-extrabold">Creative Next.js Website</h1>
+            <p className="text-lg">A vibrant and colorful theme to showcase Abdul Rehman’s work.</p>
+            <img src="/bhatti.jpg" alt="Abdul Rehman"
+              className="mx-auto rounded-full border-4 border-yellow-300 shadow-2xl w-72 h-72 object-cover"/>
+          </section>
+        )}
+        {activePage==="about" && (
+          <section className="max-w-4xl mx-auto space-y-6 text-center">
+            <h2 className="text-4xl font-bold text-yellow-300">About Me</h2>
+            <p className="leading-relaxed">
+              I am Abdul Rehman, a passionate developer focused on blending creativity with functionality. 
+              I believe in making web apps not only useful but also beautiful and engaging.
+            </p>
+          </section>
+        )}
+        {activePage==="services" && (
+          <section className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto text-center">
+            {["Creative Web Design","Interactive UI","Responsive Development"].map((s)=>(
+              <div key={s} className="bg-white/20 backdrop-blur-md p-6 rounded-xl shadow hover:scale-105 transition">
+                <h3 className="text-xl font-bold text-yellow-300">{s}</h3>
+                <p className="mt-2">Delivering {s.toLowerCase()} with style and precision.</p>
+              </div>
+            ))}
+          </section>
+        )}
+        {activePage==="contact" && (
+          <section className="text-center space-y-4">
+            <h2 className="text-4xl font-bold text-yellow-300">Contact Me</h2>
+            <a href="mailto:abdulrehmanbhatti976@gmail.com" className="block text-lg hover:underline">📧 abdulrehmanbhatti976@gmail.com</a>
+            <a href="tel:+923458229007" className="block text-lg hover:underline">📞 345 8229007</a>
+          </section>
+        )}
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      <footer className="bg-purple-700/80 text-center py-4 text-sm text-gray-200">
+        © {new Date().getFullYear()} Abdul Rehman | Creative Theme
       </footer>
     </div>
-  );
+  )
 }
+export default Page
